@@ -1,0 +1,7 @@
+{
+  "name": "SecureQR Pro",
+  "description": "Enterprise-grade local-first QR suite with AI protection, password encryption, and self-destructing payloads.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

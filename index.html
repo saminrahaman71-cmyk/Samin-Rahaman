@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Secure QR Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            },
+            colors: {
+              primary: '#6366f1',
+              secondary: '#4f46e5',
+              dark: '#020617',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        :root {
+            --app-height: 100%;
+        }
+        html, body { 
+          height: 100dvh; 
+          width: 100vw;
+          overflow: hidden; 
+          background-color: #f8fafc;
+          position: fixed; /* Prevents bounce scroll on iOS */
+        }
+        .dark body { background-color: #020617; }
+        
+        #root { 
+          height: 100dvh; 
+          display: flex; 
+          flex-direction: column; 
+          position: relative; 
+          z-index: 1; 
+          padding-top: env(safe-area-inset-top);
+        }
+        
+        .animated-bg {
+          position: fixed;
+          top: 0; left: 0; right: 0; bottom: 0;
+          z-index: 0;
+          background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+          background-size: 400% 400%;
+          animation: gradient 15s ease infinite;
+          opacity: 0.05;
+        }
+        .dark .animated-bg {
+          background: linear-gradient(-45deg, #1e1b4b, #312e81, #1e3a8a, #111827);
+          opacity: 0.4;
+          animation: gradient 20s ease infinite;
+        }
+
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-button {
+          box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+        .dark .glow-button {
+          box-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.2);
+        }
+
+        .blur-reveal {
+          transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+        }
+
+        .no-select { 
+          user-select: none; 
+          -webkit-user-select: none; 
+          -webkit-touch-callout: none;
+        }
+
+        .scroll-container {
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+        
+        @media print { body { display: none; } }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react/": "https://esm.sh/react@19.0.0/",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/": "https://esm.sh/react-dom@19.0.0/",
+    "qrcode.react": "https://esm.sh/qrcode.react@4.2.0?deps=react@19.0.0",
+    "jsqr": "https://esm.sh/jsqr@1.4.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+</head>
+<body class="transition-colors duration-500 font-sans">
+    <div class="animated-bg"></div>
+    <div id="root"></div>
+</body>
+</html>
